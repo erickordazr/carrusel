@@ -89,7 +89,7 @@ body{
 /* Eyebrow date above names */
 .splash-eyebrow{
   font-family:'Cinzel',serif;
-  font-size:10px;letter-spacing:6px;text-transform:uppercase;
+  font-size:13px;letter-spacing:6px;text-transform:uppercase;
   color:rgba(201,169,110,0.55);
   animation:splashIn 1.2s 0s ease both;opacity:0;
   white-space:nowrap;
@@ -125,26 +125,27 @@ body{
 }
 .splash-guest-label{
   font-family:'Cinzel',serif;
-  font-size:10px;letter-spacing:5px;text-transform:uppercase;
+  font-size:13px;letter-spacing:5px;text-transform:uppercase;
   color:rgba(201,169,110,0.55);
 }
 .splash-guest-name{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(18px,4.5vw,26px);
+  font-size:clamp(22px,5.5vw,32px);
   font-weight:300;font-style:italic;
   color:rgba(255,255,255,0.75);
   letter-spacing:0.5px;line-height:1.15;
 }
+.splash-guest-seats strong{font-weight:700;color:rgba(201,169,110,0.75);}
 .splash-guest-seats{
   font-family:'Cinzel',serif;
-  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  font-size:13px;letter-spacing:4px;text-transform:uppercase;
   color:rgba(201,169,110,0.4);
 }
 
 /* Date */
 .splash-date{
   font-family:'Cinzel',serif;
-  font-size:clamp(13px,2.2vw,15px);letter-spacing:4px;
+  font-size:clamp(15px,2.6vw,18px);letter-spacing:4px;
   text-transform:uppercase;color:rgba(255,255,255,0.55);
   white-space:nowrap;
   animation:splashIn 1.2s 0.45s ease both;opacity:0;
@@ -153,7 +154,7 @@ body{
 /* Tagline */
 .splash-tagline{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(17px,3vw,21px);font-style:italic;
+  font-size:clamp(20px,3.6vw,26px);font-style:italic;
   color:rgba(255,255,255,0.50);
   margin-top:0;
   letter-spacing:0.3px;
@@ -188,7 +189,7 @@ body{
 }
 .splash-hint{
   font-family:'Cinzel',serif;
-  font-size:9px;
+  font-size:11px;
   letter-spacing:5px;text-transform:uppercase;
   color:rgba(255,255,255,0.35);
 }
@@ -956,7 +957,7 @@ body.plural   .txt-plural{display:inline!important;}
     <div class="splash-names">Debanhi <span class="splash-amp">&</span> José</div>
 
     <!-- cita bíblica — inmediatamente bajo los nombres -->
-    <p class="splash-tagline">«Yo soy de mi amado, y mi amado es mío.»<br><span style="font-style:normal;font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;opacity:0.45;">Cantares 6:3</span></p>
+    <p class="splash-tagline">«Yo soy de mi amado, y mi amado es mío.»<br><span style="font-style:normal;font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;opacity:0.45;">Cantares 6,3</span></p>
 
     <!-- divisor dorado -->
     <div class="splash-divider"></div>
@@ -1079,7 +1080,7 @@ body.plural   .txt-plural{display:inline!important;}
 
     <div class="tl-item">
       <div class="tl-left reveal-left">
-        <span class="tl-time">2:00 pm</span>
+        <span class="tl-time" id="cerTime">2:00 pm</span>
         <p class="tl-event">Ceremonia Religiosa</p>
         <p class="tl-place">Parroquia Sagrado<br>Corazón de Jesús</p>
         <a class="map-link" href="https://maps.app.goo.gl/9BnzCXS2Wf7mtZLM8" target="_blank" rel="noopener noreferrer">↗ Ver ubicación</a>
@@ -1276,7 +1277,7 @@ body.plural   .txt-plural{display:inline!important;}
 
       <p class="body-text reveal d1" style="margin-bottom:20px;">
         <span class="txt-plural">Les agradecemos confirmar su asistencia antes del</span><span class="txt-singular" style="display:none;">Te agradecemos confirmar tu asistencia antes del</span>
-        <strong style="white-space:nowrap;">30 de junio de 2026</strong>
+        <strong style="white-space:nowrap;">20 de junio de 2026</strong>
       </p>
       <div id="rsvpGuests"></div>
 
@@ -1313,7 +1314,7 @@ body.plural   .txt-plural{display:inline!important;}
   <div style="padding:0 clamp(20px,5vw,60px);text-align:center;">
     <div class="closing-script reveal">Debanhi <span class="closing-amp">&</span> José</div>
     <p class="closing-date reveal d1">01 · Agosto · 2026</p>
-    <p class="closing-msg reveal d2"><span class="txt-plural">Con mucha ilusión queremos vivir este momento rodeados de las personas que han formado parte de nuestra historia.</span><span class="txt-singular" style="display:none;">Con mucha ilusión queremos vivir este momento contigo, quien ha formado parte de nuestra historia.</span></p>
+    <p class="closing-msg reveal d2">Con mucha ilusión queremos vivir este momento rodeados de las personas que han formado parte de nuestra historia.</p>
     <p class="reveal d3" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5.5vw,42px);font-style:italic;color:rgba(255,255,255,0.65);margin-top:32px;letter-spacing:0.5px;text-shadow:0 2px 20px rgba(0,0,0,0.2);"><span class="txt-plural">¡Los esperamos!</span><span class="txt-singular" style="display:none;">¡Te esperamos!</span></p>
   </div>
 
@@ -1361,13 +1362,20 @@ body.plural   .txt-plural{display:inline!important;}
   // Set singular/plural body class
   document.body.classList.add(num > 1 ? 'plural' : 'singular');
 
+  // Ceremony time
+  var hora = params.get('hora');
+  if(hora){
+    var cerTime = document.getElementById('cerTime');
+    if(cerTime) cerTime.textContent = hora;
+  }
+
   // Show name in splash
   var splashGuest = document.getElementById('splashGuest');
   var splashName  = document.getElementById('splashGuestName');
   var splashSeats = document.getElementById('splashGuestSeats');
   if(splashGuest){
     splashName.textContent  = nombre;
-    splashSeats.textContent = num > 1 ? num + ' lugares' : '1 lugar';
+    splashSeats.innerHTML = num > 1 ? '<strong>' + num + ' lugares</strong>' : '<strong>1 lugar</strong>';
     splashGuest.style.display = 'flex';
   }
 })();
